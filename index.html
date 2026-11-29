@@ -1,0 +1,710 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feng Hong (洪峰)</title>
+<link rel="icon" href="images/icon.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root {
+  --bg: #fbfbf8;
+  --paper: #ffffff;
+  --text: #222426;
+  --muted: #66706f;
+  --line: #ddd8cc;
+  --line-strong: #bdb6a7;
+  --link: #245c83;
+  --link-hover: #8a3f2a;
+  --accent: #3f6f84;
+  --venue: #8f3f31;
+  --soft: #f4f2ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Charter", "Bitstream Charter", "Sitka Text", "Cambria", "Times New Roman", serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+header {
+  max-width: 840px;
+  margin: 36px auto 34px;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  align-items: center;
+  gap: 38px;
+}
+
+.bio-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-figure {
+  justify-self: end;
+  width: 156px;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 1px solid rgba(189, 182, 167, 0.5);
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px rgba(50, 45, 37, 0.07);
+  overflow: hidden;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.98) contrast(1.01);
+}
+
+h1 {
+  margin: 0 0 13px;
+  color: #17191a;
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+.bio-text p {
+  line-height: 1.54;
+}
+
+.links { 
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.collab-note {
+  display: inline-block;
+  margin-top: 7px;
+  color: #465153;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.collab-note::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 0 1px;
+  border-radius: 50%;
+  background: var(--venue);
+  vertical-align: 0.12em;
+}
+
+.collab-highlight {
+  color: var(--text);
+  font-weight: 600;
+  background: linear-gradient(transparent 68%, rgba(63, 111, 132, 0.2) 68%);
+}
+
+section {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 42px 0 18px;
+  color: #17191a;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h2::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #3e4647;
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+
+.news-group {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 18px 18px;
+  border-left: 1px solid rgba(63, 111, 132, 0.2);
+}
+
+.news-group::before {
+  content: "";
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 2px solid rgba(63, 111, 132, 0.72);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+
+.news-group:last-child {
+  padding-bottom: 0;
+}
+
+.news-year {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.news-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-events li {
+  position: relative;
+  min-width: 0;
+  padding-left: 14px;
+}
+
+.news-events li + li {
+  margin-top: 4px;
+}
+
+.news-events li::before {
+  content: "";
+  position: absolute;
+  top: 0.76em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(63, 111, 132, 0.38);
+}
+
+.news-list .extra-news-group {
+  display: none;
+}
+
+.news-list .extra-news-group.is-visible {
+  display: grid;
+}
+
+.toggle-news {
+  display: inline-block;
+  margin-top: 4px;
+  margin-left: 98px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(102, 112, 111, 0.3);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.toggle-news:hover {
+  color: var(--link-hover);
+  border-bottom-color: rgba(138, 63, 42, 0.55);
+}
+
+.section-note {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.legend {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+details {
+  margin-bottom: 18px;
+  border: 0;
+  background: transparent;
+}
+
+details[open] {
+  background: transparent;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 6px;
+  color: #202426;
+  cursor: pointer;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  list-style: none;
+  transition: background-color 0.18s ease;
+}
+
+summary::-webkit-details-marker { display: none; } 
+
+summary:hover {
+  color: var(--link-hover);
+}
+
+summary::after {
+  content: "+";
+  color: var(--muted);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+details[open] summary {
+  color: #202426;
+}
+
+details[open] summary::after {
+  content: "-";
+}
+
+.pub-container {
+  padding: 0 0 0 14px;
+  border-left: 2px solid rgba(63, 111, 132, 0.16);
+}
+
+.pub-item {
+  padding: 9px 0 10px;
+  transition: background-color 0.16s ease;
+}
+
+.pub-item + .pub-item {
+  margin-top: 2px;
+}
+
+.pub-item:hover {
+  background: transparent;
+}
+
+.pub-title {
+  display: block;
+  margin-bottom: 4px;
+  color: #1b1f21;
+  font-family: "Charter", "Bitstream Charter", "Sitka Text", "Cambria", "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.34;
+  overflow-wrap: anywhere;
+}
+
+a.pub-title {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a.pub-title:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pub-authors {
+  display: block;
+  color: #50585a;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.venue {
+  display: block;
+  margin-top: 4px;
+  color: var(--venue);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.award-label {
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.me { 
+  color: #2e3435;
+  font-weight: 600;
+}
+
+footer {
+  max-width: 840px;
+  margin: 56px auto 0;
+  padding: 24px 28px 42px;
+  color: var(--muted);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 22px;
+    margin-top: 28px;
+    padding: 0 20px 28px;
+  }
+
+  section,
+  footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .profile-figure {
+    width: 128px;
+  }
+
+  h1 {
+    font-size: 1.72rem;
+  }
+
+  .pub-container {
+    padding-left: 12px;
+    padding-right: 0;
+  }
+
+  .news-group {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+    padding-left: 14px;
+  }
+
+  .toggle-news {
+    margin-left: 78px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="bio-text">
+    <h1>Feng Hong 「洪峰」</h1>
+    <p>
+    I am an Algorithm Expert (AliStar) at Alibaba's ATH–<a href="https://www.qianwen.com/">Qwen Business Unit</a>, focusing on LLM post-training, particularly agentic RL.
+    I received my Ph.D. from Shanghai Jiao Tong University (SJTU) in 2026, where I was fortunately co-advised by Prof.
+    <a href="https://sunarker.github.io">Jiangchao Yao</a>, Prof.
+    <a href="https://annzhanglion.github.io/index.html">Ya Zhang</a> and Prof.
+    <a href="https://cmic.sjtu.edu.cn/wangyanfeng/">Yanfeng Wang</a>. I received my bachelor's degree in information engineering from SJTU in 2021.
+    </p>
+    <p>
+      My research is driven by the goal of <b>making efficient and reliable AI models</b>, including Large Language
+      Models, Diffusion Models, and Multi-modal Models. This technical vision is deeply informed by my practical
+      experience as a research intern at Microsoft Research Asia (MSRA), A*STAR Centre for Frontier AI Research
+      (CFAR), and Meituan Longcat team.
+    </p>
+
+    <div class="links">
+      Email: feng.hong [at] sjtu.edu.cn / feng.hong.ml [at] gmail.com <br>
+      <span class="collab-note">
+        Open to <span class="collab-highlight">research collaborations</span> and
+        <span class="collab-highlight">research intern applications</span>.
+      </span>
+    </div>
+  </div>
+
+  <figure class="profile-figure">
+    <img src="images/avatar2-web.jpg" alt="Feng Hong" class="profile-photo" width="156" height="156" decoding="async">
+  </figure>
+</header>
+
+<section id="news">
+    <h2>News</h2>
+    <ul class="news-list">
+      <li class="news-group">
+        <span class="news-year">2026</span>
+        <ul class="news-events">
+          <li>2 papers are accepted to <b>NeurIPS 2026</b>.</li>
+          <li>1 paper is accepted to <b>TMLR 2026</b>.</li>
+          <li>1 paper is accepted to <b>CVPR 2026</b>.</li>
+          <li>2 papers are accepted to <b>ICLR 2026</b>, including 1 <span class="award-label">Oral</span>.</li>
+          <li>1 paper is accepted to <b>MLJ 2026</b>.</li>
+        </ul>
+      </li>
+
+      <li class="news-group extra-news-group">
+        <span class="news-year">2025</span>
+        <ul class="news-events">
+          <li>1 paper is accepted to <b>NeurIPS 2025 ER Workshop</b> <span class="award-label">Spotlight</span>.</li>
+          <li>2 papers are accepted to <b>NeurIPS 2025</b>.</li>
+          <li>1 paper is accepted to <b>ICCV 2025</b>.</li>
+          <li>1 paper is accepted to <b>MLJ 2025</b>.</li>
+          <li>1 paper is accepted to <b>IJCAI 2025 GAAMAL Workshop</b>.</li>
+        </ul>
+      </li>
+
+      <li class="news-group extra-news-group">
+        <span class="news-year">2024</span>
+        <ul class="news-events">
+          <li>1 paper is accepted to <b>NeurIPS 2024</b>.</li>
+          <li>1 paper is accepted to <b>ICML 2024</b>.</li>
+          <li>1 paper is accepted to <b>ICLR 2024</b>.</li>
+          <li>1 paper is accepted to <b>TMI 2024</b>.</li>
+          <li>1 paper is accepted to <b>MedIA 2024</b>.</li>
+          <li>1 paper is accepted to <b>TIP 2024</b>.</li>
+        </ul>
+      </li>
+
+      <li class="news-group extra-news-group">
+        <span class="news-year">2023</span>
+        <ul class="news-events">
+          <li>1 paper is accepted to <b>NeurIPS 2023</b> <span class="award-label">Spotlight</span>.</li>
+          <li>1 paper is accepted to <b>ICCV 2023 CVAMD Workshop</b>.</li>
+          <li>1 paper is accepted to <b>ICLR 2023</b>.</li>
+        </ul>
+      </li>
+    </ul>
+    <button type="button" id="toggle-news-btn" class="toggle-news" onclick="toggleNews()">[+] Show more</button>
+
+    <script>
+      function toggleNews() {
+        var items = document.querySelectorAll('.extra-news-group');
+        var btn = document.getElementById('toggle-news-btn');
+        var isHidden = !items[0].classList.contains('is-visible');
+        
+        items.forEach(function(item) {
+          item.classList.toggle('is-visible', isHidden);
+        });
+        
+        btn.textContent = isHidden ? '[-] Show less' : '[+] Show more';
+      }
+    </script>
+</section>
+
+<section id="publications">
+    <h2>Research</h2>
+    <p class="section-note">
+      For a complete list of my research, please visit <a href="https://scholar.google.com/citations?user=DCTAaNQAAAAJ&hl=en">Google Scholar</a>.
+    </p>
+    <p class="legend">
+      (* Equal contribution, &dagger; Corresponding author)
+    </p>
+
+    <details open>
+      <summary>2026</summary>
+      <div class="pub-container">
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2609.37128">SkillCome: Group Contrast Skill Optimization with Dual Memory</a>
+          <span class="pub-authors">Haolin Li, <span class="me">Feng Hong</span>, Ang Li, Chilin Fu, Weichang Wu, Ya Zhang, Yanfeng Wang, Xiaolu Zhang, Jiangchao Yao. <span class="venue">[Preprint]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://openreview.net/pdf?id=I19SJW09zn">Fast Sharpness-escaping Optimization for Long-tailed Learning</a>
+          <span class="pub-authors">Jiaan Luo, Ziyi Tang, <span class="me">Feng Hong</span>, Qiang Hu, Shuai Xiao, Xiaofeng Cao, Jiangchao Yao, Ivor Tsang, Yew-Soon Ong. <span class="venue">[TMLR 2026]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2602.22868">Rejection Mixing: Fast Semantic Propagation of Mask Tokens for Efficient DLLM Inference</a>
+          <span class="pub-authors">Yushi Ye*, <span class="me">Feng Hong*</span>, Huangjie Zheng, Xu Chen, Zhiyong Chen, Yanfeng Wang, Jiangchao Yao. <span class="venue">[CVPR 2026]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2605.26579">Focal Reward: Balanced Reinforcement Learning under Rubric-Based Rewards</a>
+          <span class="pub-authors">Yu Huang, Zihua Zhao, Zhaoxin Huan, Wanli Gu, <span class="me">Feng Hong</span>, Xinmu Ge, Lin Yuan, Weichang Wu, Qiang Hu, Xiaolu Zhang, Jun Zhou, Jiangchao Yao. <span class="venue">[NeurIPS 2026]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://www.preprints.org/frontend/manuscript/1e4935d3189e51be4b369d030c85f752/download_pub">A Comparative Survey of Inference Acceleration for DLLMs against AR-LLMs: No Free Lunch</a>
+          <span class="pub-authors">Haoyun Jiang, Junqi He, Muyi Wang, Fanqin Zeng, <span class="me">Feng Hong</span>, Geng Yu, Pengyi Chen, Yushi Ye, Yuting Cao, Yicheng Fu, Ziyi Tang, Haolin Li, Yuchen Xiong, Zhiyong Chen, Xiaofeng Cao, Xiangtao Li, Bo Han, Ya Zhang, Yanfeng Wang, Jiangchao Yao. <span class="venue">[Preprint]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2605.16941">Roll Out and Roll Back: Diffusion LLMs are Their Own Efficiency Teachers</a>
+          <span class="pub-authors">Fanqin Zeng*, <span class="me">Feng Hong*</span>, Geng Yu, Huangjie Zheng, Xiaofeng Cao, Ya Zhang, Bo Han, Yanfeng Wang, Jiangchao Yao. <span class="venue">[Preprint]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2510.08179">Dual-granularity Sinkhorn Distillation for Enhanced Learning from Long-Tailed Noisy Data</a>
+          <span class="pub-authors"><span class="me">Feng Hong*</span>, Yu Huang*, Zihua Zhao, Zhihan Zhou, Jiangchao Yao, Dongsheng Li, Ya Zhang, Yanfeng Wang. <span class="venue">[MLJ 2026]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://openreview.net/pdf?id=wSGle6ag5I">Improving Diffusion Models for Class-imbalanced Training Data via Capacity Manipulation</a>
+          <span class="pub-authors"><span class="me">Feng Hong</span>, Jiangchao Yao, Yifei Shen, Dongsheng Li, Ya Zhang, Yanfeng Wang. <span class="venue">[ICLR 2026 (<span class="award-label">Oral</span>)]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2507.18578">Wide-In, Narrow-Out: Revokable Decoding for Efficient and Effective DLLMs</a>
+          <span class="pub-authors"><span class="me">Feng Hong*</span>, Geng Yu*, Yushi Ye, Haicheng Huang, Huangjie Zheng, Ya Zhang, Yanfeng Wang, Jiangchao Yao. <span class="venue">[ICLR 2026] [NeurIPS 2025 ER Workshop (<span class="award-label">Spotlight</span>)]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2601.23180">TriSpec: Ternary Speculative Decoding via Lightweight Proxy Verification</a>
+          <span class="pub-authors">Haoyun Jiang, Junqi He, <span class="me">Feng Hong</span>, Xinlong Yang, Jianwei Zhang, Zheng Li, Zhengyang Zhuge, Zhiyong Chen, Bo Han, Junyang Lin, Jiangchao Yao. <span class="venue">[NeurIPS 2026]</span></span>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>2025</summary>
+      <div class="pub-container">
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2510.08177">Long-tailed Recognition with Model Rebalancing</a>
+          <span class="pub-authors">Jiaan Luo*, <span class="me">Feng Hong*</span>, Timothy Hu, Xiaofeng Cao, Feng Liu, Jiangchao Yao. <span class="venue">[NeurIPS 2025]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2503.22215">Learning to Instruct for Visual Instruction Tuning</a>
+          <span class="pub-authors">Zhihan Zhou*, <span class="me">Feng Hong*</span>, Jiaan Luo, Jiangchao Yao, Dongsheng Li, Bo Han, Ya Zhang, Yanfeng Wang. <span class="venue">[NeurIPS 2025]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2507.12998">Differential-informed Sample Selection Accelerates Multimodal Contrastive Learning</a>
+          <span class="pub-authors">Zihua Zhao*, <span class="me">Feng Hong*</span> , Mengxi Chen, Pengyi Chen, Benyuan Liu, Jiangchao Yao, Ya Zhang, Yanfeng Wang. <span class="venue">[ICCV 2025]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://www.gaamalworkshop.com/gaamal2025papers/Diversified%20Experience%20Replay%20for%20Multi-Agent%20Reinforcement%20Learning.pdf">Diversified Experience Replay for Multi-Agent Reinforcement Learning</a>
+          <span class="pub-authors">Guangchong Zhou, <span class="me">Feng Hong</span> ,  Zeren Zhang, Guoliang Fan. <span class="venue">[IJCAI 2025 GAAMAL Workshop]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2507.18671">Innovator: Scientific Continued Pretraining with Fine-grained MoE Upcycling</a>
+          <span class="pub-authors">Ning Liao, Xiaoxing Wang, Zehao Lin, Weiyang Guo, <span class="me">Feng Hong</span>, Shixiang Song, Geng Yu, Zihua Zhao, Sitao Xie, Longxuan Wei, Xiangqi Jin, Xiaohan Qin, Jiale Ma, Kai Chen, Jiangchao Yao, Zhouhan Lin, Junchi Yan, Zhiyu Li, Feiyu Xiong, Yanfeng Wang, Linfeng Zhang. <span class="venue">[Technical Report 2025]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://link.springer.com/article/10.1007/s10994-025-06745-w">Uncover the Balanced Geometry in Long-Tailed Contrastive Language-Image Pretraining</a>
+          <span class="pub-authors">Zhihan Zhou, Yushi Ye, <span class="me">Feng Hong</span>, Peisen Zhao, Jiangchao Yao, Ya Zhang, Qi Tian, Yanfeng Wang. <span class="venue">[MLJ 2025]</span></span>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>2024</summary>
+      <div class="pub-container">
+        <div class="pub-item">
+          <a class="pub-title" href="https://openreview.net/pdf?id=vx4NgdyyVG">Revive Re-weighting in Imbalanced Learning by Density Ratio Estimation</a>
+          <span class="pub-authors">Jiaan Luo*, <span class="me">Feng Hong*</span>, Jiangchao Yao, Bo Han, Ya Zhang, Yanfeng Wang. <span class="venue">[NeurIPS 2024]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://pubmed.ncbi.nlm.nih.gov/38850624/">Towards long-tailed, multi-label disease classification from chest X-ray</a>
+          <span class="pub-authors">Gregory Holste, Yiliang Zhou, Song Wang, Ajay Jaiswal, Mingquan Lin, Sherry Zhuge, Yuzhe Yang, Dongkyun Kim, Trong-Hieu Nguyen-Mau, Minh-Triet Tran, Jaehyup Jeong, Wongi Park, Jongbin Ryu, <span class="me">Feng Hong</span>, Arsh Verma, Yosuke Yamagishi, Changhyun Kim, Hyeryeong Seo, Myungjoo Kang, Leo Anthony Celi, Zhiyong Lu, Ronald M Summers, George Shih, Zhangyang Wang, Yifan Peng. <span class="venue">[MedIA 2024]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://ieeexplore.ieee.org/document/10667008">Balanced Destruction-Reconstruction Dynamics for Memory-replay Class Incremental Learning</a>
+          <span class="pub-authors">Yuhang Zhou, Jiangchao Yao, <span class="me">Feng Hong</span>, Ya Zhang, Yanfeng Wang. <span class="venue">[TIP 2024]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2312.11038">UniChest: Conquer-and-Divide Pre-training for Multi-Source Chest X-Ray Classification</a>
+          <span class="pub-authors">Tianjie Dai, Ruipeng Zhang, <span class="me">Feng Hong</span>, Jiangchao Yao, Ya Zhang, Yanfeng Wang. <span class="venue">[TMI 2024]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2406.04872">Diversified Batch Selection for Training Acceleration</a>
+          <span class="pub-authors"><span class="me">Feng Hong</span>, Yueming Lyu, Jiangchao Yao, Ya Zhang, Ivor W Tsang, Yanfeng Wang. <span class="venue">[ICML 2024]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://openreview.net/pdf?id=3GurO0kRue">On Harmonizing Implicit Subpopulations</a>
+          <span class="pub-authors"><span class="me">Feng Hong</span>, Jiangchao Yao, Yueming Lyu, Zhihan Zhou, Ivor Tsang, Ya Zhang, Yanfeng Wang. <span class="venue">[ICLR 2024]</span></span>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>2023</summary>
+      <div class="pub-container">
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2310.17622">Combating Representation Learning Disparity with Geometric Harmonization</a>
+          <span class="pub-authors">Zhihan Zhou, Jiangchao Yao, <span class="me">Feng Hong</span>, Ya Zhang, Bo Han, Yanfeng Wang. <span class="venue">[NeurIPS 2023 (<span class="award-label">Spotlight</span>)]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2308.08853">Bag of Tricks for Long-Tailed Multi-Label Classification on Chest X-Rays</a>
+          <span class="pub-authors"><span class="me">Feng Hong*</span>, Tianjie Dai*, Jiangchao Yao, Ya Zhang, Yanfeng Wang. <span class="venue">[ICCV 2023 CVAMD Workshop]</span></span>
+        </div>
+
+        <div class="pub-item">
+          <a class="pub-title" href="https://arxiv.org/pdf/2302.05080">Long-Tailed Partial Label Learning via Dynamic Rebalancing</a>
+          <span class="pub-authors"><span class="me">Feng Hong</span>, Jiangchao Yao, Zhihan Zhou, Ya Zhang, Yanfeng Wang. <span class="venue">[ICLR 2023]</span></span>
+        </div>
+      </div>
+    </details>
+    
+  </section>
+
+<footer>
+    <p>Updated in October 2026. © Feng Hong. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
